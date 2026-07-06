@@ -148,6 +148,8 @@ class OutNtupleProc : public Processor {
   double scintPhotons;
   double remPhotons;
   double cherPhotons;
+  double vetoPhotons;
+  double vetoPhotons2;
   // MCPMT
   int mcnhits;
   int mcpecount;

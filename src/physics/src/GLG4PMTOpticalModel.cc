@@ -536,7 +536,7 @@ void GLG4PMTOpticalModel::DoIt(const G4FastTrack &fastTrack, G4FastStep &fastSte
   }
 
   if (iloop >= max_iloop) {
-    RAT::warn << "GLG4PMTOpticalModel::DoIt(): Too many loops, particle trapped! Killing it." << newline;
+    //    RAT::warn << "GLG4PMTOpticalModel::DoIt(): Too many loops, particle trapped! Killing it." << newline;
     fastStep.ProposeTrackStatus(fStopAndKill);
   }
 

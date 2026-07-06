@@ -320,6 +320,26 @@ void GLG4VertexGen_Gun2::GeneratePrimaryVertex(G4Event *argEvent, G4ThreeVector 
 
         dir.rotateY(_mom.theta());
         dir.rotateZ(_mom.phi());
+      } else if (_mom_theta < 0.0) {
+        // cosine distribution
+        G4ThreeVector normal = _mom.unit();
+        double xi1 = G4UniformRand();
+        double xi2 = G4UniformRand();
+        double r = sqrt(xi1);
+        double phi = 2.0 * 3.141592 * xi2;
+        double x = r * cos(phi);
+        double y = r * sin(phi);
+        double z = sqrt(1.0 - xi1);
+
+        G4ThreeVector tangent, bitangent;
+        if (std::fabs(normal.x()) > 0.9) {
+          tangent = G4ThreeVector(0.0, 1.0, 0.0);
+        } else {
+          tangent = G4ThreeVector(1.0, 0.0, 0.0);
+        }
+        tangent = (tangent - normal * tangent.dot(normal)).unit();  // Gram-Schmidt
+        bitangent = normal.cross(tangent);
+        dir = (x * tangent + y * bitangent + z * normal).unit();
       } else
         dir = _mom;
 

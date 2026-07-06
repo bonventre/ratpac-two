@@ -5,13 +5,17 @@
 
 #include "RAT/StackingAction.hh"
 
+#include <RAT/EventInfo.hh>
 #include <RAT/Log.hh>
 
 #include "G4Electron.hh"
+#include "G4Event.hh"
+#include "G4EventManager.hh"
 #include "G4Gamma.hh"
 #include "G4NeutrinoE.hh"
 #include "G4Step.hh"
 #include "G4Track.hh"
+#include "G4TransportationManager.hh"
 #include "G4VProcess.hh"
 
 // constructor
@@ -46,6 +50,28 @@ G4ClassificationOfNewTrack StackingAction::ClassifyNewTrack(const G4Track *track
   // These secondaries are then send here (StackingAction.cc)
   // to be removed.
   // GetTrackStatus()==5 is the fPostponeToNextEvent
+  G4ThreeVector pos = track->GetPosition();
+
+  // Get the navigator and find which volume contains this point
+  G4Navigator *navigator = G4TransportationManager::GetTransportationManager()->GetNavigatorForTracking();
+  G4VPhysicalVolume *vol = navigator->LocateGlobalPointAndSetup(pos, nullptr, false, false);
+
+  G4String volumeName = vol ? vol->GetName() : "unknown";
+
+  if (nameParticle == "opticalphoton" && volumeName == "waterveto") {
+    // std::cout << "Muon veto photon killed" << std::endl;
+    G4Event *event = G4EventManager::GetEventManager()->GetNonconstCurrentEvent();
+    RAT::EventInfo *eventInfo = dynamic_cast<RAT::EventInfo *>(event->GetUserInformation());
+    eventInfo->numPhoton0++;
+    return fKill;
+  }
+  if (nameParticle == "opticalphoton" && volumeName == "scintveto") {
+    // std::cout << "Muon veto photon killed" << std::endl;
+    G4Event *event = G4EventManager::GetEventManager()->GetNonconstCurrentEvent();
+    RAT::EventInfo *eventInfo = dynamic_cast<RAT::EventInfo *>(event->GetUserInformation());
+    eventInfo->numPhoton1++;
+    return fKill;
+  }
 
   if (track->GetTrackStatus() == 5 && (nameParticle == "gamma" || nameParticle == "e-")) {
     return fKill;

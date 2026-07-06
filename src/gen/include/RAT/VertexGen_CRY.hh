@@ -30,6 +30,7 @@ class VertexGen_CRY : public GLG4VertexGen {
   bool returnElectrons;
   bool returnMuons;
   bool returnPions;
+  bool returnKaons;
   int nParticlesMin;
   int nParticlesMax;
   double altitude;

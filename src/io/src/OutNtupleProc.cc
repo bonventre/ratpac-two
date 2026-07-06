@@ -163,6 +163,8 @@ bool OutNtupleProc::OpenFile(std::string filename) {
   outputTree->Branch("scintPhotons", &scintPhotons);
   outputTree->Branch("remPhotons", &remPhotons);
   outputTree->Branch("cherPhotons", &cherPhotons);
+  outputTree->Branch("vetoPhotons", &vetoPhotons);
+  outputTree->Branch("vetoPhotons2", &vetoPhotons2);
   if (options.mcparticles) {
     // Save information about *all* particles that are simulated
     // Variable naming is the same as the first particle, just plural.
@@ -441,6 +443,8 @@ Processor::Result OutNtupleProc::DSEvent(DS::Root *ds) {
   scintPhotons = mcs->GetNumScintPhoton();
   remPhotons = mcs->GetNumReemitPhoton();
   cherPhotons = mcs->GetNumCerenkovPhoton();
+  vetoPhotons = mcs->GetNumPhoton0();
+  vetoPhotons2 = mcs->GetNumPhoton1();
 
   // MCPMT information
   mcpmtid.clear();

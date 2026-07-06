@@ -94,12 +94,19 @@ class MCSummary : public TObject {
 
   virtual std::vector<std::vector<double>> GetPMTPhotonInfo() { return pmtHitVector; }
 
+  virtual Int_t GetNumPhoton0() const { return numPhoton0; }
+  virtual void SetNumPhoton0(Int_t _numPhoton0) { numPhoton0 = _numPhoton0; }
+  virtual Int_t GetNumPhoton1() const { return numPhoton1; }
+  virtual void SetNumPhoton1(Int_t _numPhoton1) { numPhoton1 = _numPhoton1; }
+
   ClassDef(MCSummary, 4);
 
  protected:
   Int_t numScintPhoton;
   Int_t numReemitPhoton;
   Int_t numCerenkovPhoton;
+  Int_t numPhoton0;
+  Int_t numPhoton1;
   Double_t totalScintEdep;
   Double_t totalScintEdepQuenched;
   Double_t initialScintTime;

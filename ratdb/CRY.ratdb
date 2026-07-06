@@ -9,6 +9,7 @@
 "returnElectrons": false,
 "returnMuons": true,
 "returnPions": true,
+"returnKaons": true,
 
 "nParticlesMin": 1,
 "nParticlesMax": 100,

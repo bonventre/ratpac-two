@@ -29,6 +29,7 @@ VertexGen_CRY::VertexGen_CRY(const char *arg_dbname) : GLG4VertexGen(arg_dbname)
   returnElectrons = crydb->GetZ("returnElectrons");
   returnMuons = crydb->GetZ("returnMuons");
   returnPions = crydb->GetZ("returnPions");
+  returnKaons = crydb->GetZ("returnKaons");
   // Control / limit the types of interactions
   nParticlesMin = crydb->GetI("nParticlesMin");
   nParticlesMax = crydb->GetI("nParticlesMax");
@@ -48,6 +49,7 @@ VertexGen_CRY::VertexGen_CRY(const char *arg_dbname) : GLG4VertexGen(arg_dbname)
   setupString.append("returnElectrons " + std::to_string(returnElectrons) + " ");
   setupString.append("returnMuons " + std::to_string(returnMuons) + " ");
   setupString.append("returnPions " + std::to_string(returnPions) + " ");
+  setupString.append("returnKaons " + std::to_string(returnKaons) + " ");
   setupString.append("nParticlesMin " + std::to_string(nParticlesMin) + " ");
   setupString.append("nParticlesMax " + std::to_string(nParticlesMax) + " ");
   setupString.append("altitude " + std::to_string(altitude) + " ");

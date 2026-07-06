@@ -330,6 +330,16 @@ void Gsim::PreUserTrackingAction(const G4Track *aTrack) {
     G4Event *event = G4EventManager::GetEventManager()->GetNonconstCurrentEvent();
     EventInfo *eventInfo = dynamic_cast<EventInfo *>(event->GetUserInformation());
 
+    G4String volumeName = aTrack->GetTouchable()->GetVolume()->GetName();
+    if (volumeName == "waterveto") {
+      //        std::cout << "Muon veto photon" << std::endl;
+      eventInfo->numPhoton0++;
+    }
+    if (volumeName == "scintveto") {
+      //        std::cout << "Muon veto photon" << std::endl;
+      eventInfo->numPhoton1++;
+    }
+
     std::string creatorProcessName;
     const G4VProcess *creatorProcess = aTrack->GetCreatorProcess();
     if (creatorProcess) {
@@ -542,6 +552,8 @@ void Gsim::MakeEvent(const G4Event *g4ev, DS::Root *ds) {
   summary->SetNumScintPhoton(exinfo->numScintPhoton);
   summary->SetNumReemitPhoton(exinfo->numReemitPhoton);
   summary->SetNumCerenkovPhoton(exinfo->numCerenkovPhoton);
+  summary->SetNumPhoton0(exinfo->numPhoton0);
+  summary->SetNumPhoton1(exinfo->numPhoton1);
   // summary->SetPMTPhotonInfo(GLG4PMTOpticalModel::pmtHitVector);
 
   // GLG4Scint::ResetTimeChargeMatrix();

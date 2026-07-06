@@ -19,6 +19,8 @@ class EventInfo : public G4VUserEventInformation {
     numCerenkovPhoton = 0;
     extTriggerType = 0;
     extTriggerTime = 0.0;
+    numPhoton0 = 0.0;
+    numPhoton1 = 0.0;
   };
 
   virtual ~EventInfo() { delete fCalib; }
@@ -54,6 +56,8 @@ class EventInfo : public G4VUserEventInformation {
 
   /** Count the number of Cerenkov photon in this event */
   int numCerenkovPhoton;
+  int numPhoton0;
+  int numPhoton1;
   /** Type of external trigger associated with this event (0 for none) */
   int extTriggerType;
 
